@@ -1,4 +1,4 @@
-export default function Home() {
+export default function DashboardHomepage() {
     return (
         <div>
             I am the dashboard page.
