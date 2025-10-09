@@ -26,7 +26,7 @@ export default function RootLayout({
     return (
         <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-            <div style={{marginBottom: '20px', textAlign: 'center', color: 'gray', borderBottom: '1px solid lightgray', padding: '10px'}}>
+            <div style={{marginBottom: '20px', borderBottom: '1px solid lightgray', padding: '10px'}}>
                 <Link href="/">Home</Link> | <Link href="/about">About</Link> | <Link href="/dashboard">Dashboard</Link>
             </div>
             <div style={{minHeight: '60vh', padding: '20px'}}>

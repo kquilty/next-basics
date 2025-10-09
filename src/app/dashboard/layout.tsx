@@ -8,7 +8,9 @@ export default function RootLayout({
         <>
             <div style={{display: 'flex', gap: '20px'}}>
                 <div style={{width: '200px', borderRight: '1px solid lightgray', paddingRight: '10px'}}>
-                    [Dashboard Sidebar]
+                    <div style={{fontWeight: 'bold', marginBottom: '10px', borderBottom: '1px solid lightgray', paddingBottom: '5px', textAlign: 'center'}}>
+                        Dashboard Menu
+                    </div>
                     <div>
                         <div><a href="/dashboard">Dashboard Home</a></div>
                         <div><a href="/dashboard/settings">Settings</a></div>
