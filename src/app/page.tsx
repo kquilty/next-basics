@@ -1,9 +1,7 @@
-import Image from "next/image";
-
 export default function Home() {
     return (
-    <div>
-        I am the home page.
-    </div>
-  );
+        <div>
+            I am the home page.
+        </div>
+    );
 }
