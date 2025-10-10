@@ -26,15 +26,19 @@ export default function RootLayout({
     return (
         <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-            <div style={{marginBottom: '20px', borderBottom: '1px solid lightgray', padding: '10px'}}>
-                <Link href="/">Home</Link> | <Link href="/about">About</Link> | <Link href="/dashboard">Dashboard</Link>
-            </div>
-            <div style={{minHeight: '60vh', padding: '20px'}}>
+
+            <nav style={{marginBottom: '20px', borderBottom: '1px solid lightgray', padding: '10px'}}>
+                <Link href="/">Home</Link> | <Link href="/about">About</Link> | <Link href="/dashboard">Dashboard</Link> | <Link href="/blogs">Blogs</Link>
+            </nav>
+
+            <main style={{minHeight: '60vh', padding: '20px'}}>
                 {children}
-            </div>
-            <div style={{marginTop: '20px', textAlign: 'center', color: 'gray', borderTop: '1px solid lightgray', paddingTop: '10px'}}>
-                Copyright © 2025
-            </div>
+            </main>
+
+            <footer style={{marginTop: '10px', textAlign: 'center', color: '#c9c9c9ff', borderTop: '1px solid #c9c9c9ff', paddingTop: '10px', fontSize: '14px'}}>
+                Copyright © {new Date().getFullYear()} KQ
+            </footer>
+
         </body>
     </html>
     );
