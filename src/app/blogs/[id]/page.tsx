@@ -1,5 +1,9 @@
-import { neon } from '@neondatabase/serverless';
 import { Blog } from "@/interfaces/general_interfaces";
+
+// DB connection
+import { neon } from '@neondatabase/serverless';
+const sql = neon(`${process.env.DATABASE_URL}`);
+
 
 export default async function BlogPostPage({
   params,
@@ -32,12 +36,6 @@ export default async function BlogPostPage({
 
 async function getPost(id: string): Promise<Blog | false> {
     
-    // Fetch blogs from external API (example)
-    //      const data = await fetch('https://api.vercel.app/blog/' + id)
-    //      const post = await data.json()
-    
-    // Fetch blog from DB
-    const sql = neon(`${process.env.DATABASE_URL}`);
     const result = await sql`SELECT * FROM blogs WHERE id = ${id};`;
     const blog = result[0];
 
