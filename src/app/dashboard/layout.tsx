@@ -1,3 +1,4 @@
+import Link from "next/dist/client/link";
 import React from "react";
 export default function RootLayout({
   children,
@@ -12,9 +13,10 @@ export default function RootLayout({
                         Dashboard Menu
                     </div>
                     <div>
-                        <div><a href="/dashboard">Dashboard Home</a></div>
-                        <div><a href="/dashboard/settings">Settings</a></div>
-                        <div><a href="/dashboard/profile">Profile</a></div>
+                        <div><Link href="/dashboard">Dashboard Home</Link></div>
+                        <div><Link href="/dashboard/settings">Settings</Link></div>
+                        <div><Link href="/dashboard/profile">Profile</Link></div>
+                        <div><Link href="/dashboard/blogs">Blogs</Link></div>
                     </div>
                 </div>
                 <div>
