@@ -11,15 +11,10 @@ export default async function BlogPostPage({
     }
 
     // Fetch the blog
-    const data = await fetch('https://api.vercel.app/blog/' + id)
-    const post = await data.json()
-    
+    const post = await getPost(id);
 
-    console.log("Fetched Blog Post:", post);
-
-    // if post.error exists, it means the blog post was not found
     if (post.error) {
-        return <div>Blog Post Not Found</div>;
+        return <div>Failed to load blog: {post.error}</div>;
     }
 
     return (
@@ -31,4 +26,11 @@ export default async function BlogPostPage({
             <div>{post.content}</div>
         </div>
     );
+}
+
+async function getPost(id: string) {
+    const data = await fetch('https://api.vercel.app/blog/' + id)
+    const post = await data.json()
+    //console.log("Fetched Blog Post:", post);
+    return post;
 }

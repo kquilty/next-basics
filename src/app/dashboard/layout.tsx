@@ -16,7 +16,6 @@ export default function RootLayout({
                         <div><Link href="/dashboard">Dashboard Home</Link></div>
                         <div><Link href="/dashboard/settings">Settings</Link></div>
                         <div><Link href="/dashboard/profile">Profile</Link></div>
-                        <div><Link href="/dashboard/blogs">Blogs</Link></div>
                     </div>
                 </div>
                 <div>
