@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { neon } from '@neondatabase/serverless';
 import { Blog } from "../../interfaces/general_interfaces";
+
+// DB connection
+import { neon } from '@neondatabase/serverless';
+const sql = neon(`${process.env.DATABASE_URL}`);
 
 export default async function DashboardHomepage() {
     return (
@@ -19,6 +22,7 @@ async function BlogList() {
     //simulate delay
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
+
     // Fetch blogs from external API (example)
     //
     //      const data = await fetch('https://api.vercel.app/blog')
@@ -26,17 +30,20 @@ async function BlogList() {
     //      console.log(blogs);
     //
 
+
     // Fetch blogs from DB
-    const sql = neon(`${process.env.DATABASE_URL}`);
-    const result = await sql`SELECT * FROM blogs;`;
-    
+    const result = await sql`SELECT * FROM blogs`;
+
+    if (result.length === 0) {
+        return <div>There are no posts yet.</div>;
+    }
+
     const blogs: Blog[] = result.map((row) => ({
         id: Number(row.id),
         title: String(row.title),
         content: String(row.content),
     }));
 
-    console.log("blogs:", blogs);
 
     return (
         <div>

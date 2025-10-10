@@ -1,0 +1,11 @@
+
+Connect DB
+
+    1. Create on vercel.com
+    2. Copy output to .env
+    3. npm install @neondatabase/serverless
+
+
+Run server:
+
+    npm run dev
