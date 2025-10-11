@@ -12,7 +12,7 @@ export default function RootLayout({
                     <div style={{fontWeight: 'bold', marginBottom: '10px', borderBottom: '1px solid lightgray', paddingBottom: '5px', textAlign: 'center'}}>
                         Dashboard Menu
                     </div>
-                    <div>
+                    <div className="side-menu">
                         <div><Link href="/dashboard">Dashboard Home</Link></div>
                         <div><Link href="/dashboard/settings">Settings</Link></div>
                         <div><Link href="/dashboard/profile">Profile</Link></div>

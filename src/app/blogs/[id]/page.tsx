@@ -28,14 +28,27 @@ export default async function BlogPostPage({
 
     return (
         <div>
-            <div>{post.title}</div>
-            <div>{post.content}</div>
+            <div style={{ fontWeight: 'bold', fontSize: '24px' }}>{post.title}</div>
+            <div
+                style={{
+                    background: "#fff",
+                    boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
+                    borderRadius: "12px",
+                    padding: "24px",
+                    marginTop: "16px",
+                    maxWidth: "700px",
+                    marginLeft: "auto",
+                    marginRight: "auto",
+                }}
+            >
+                {post.content}
+            </div>
         </div>
     );
 }
 
 async function getPost(id: string): Promise<Blog | false> {
-    
+
     const result = await sql`SELECT * FROM blogs WHERE id = ${id};`;
     const blog = result[0];
 
