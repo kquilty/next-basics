@@ -29,18 +29,7 @@ export default async function BlogPostPage({
     return (
         <div>
             <div style={{ fontWeight: 'bold', fontSize: '24px' }}>{post.title}</div>
-            <div
-                style={{
-                    background: "#fff",
-                    boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
-                    borderRadius: "12px",
-                    padding: "24px",
-                    marginTop: "16px",
-                    maxWidth: "700px",
-                    marginLeft: "auto",
-                    marginRight: "auto",
-                }}
-            >
+            <div className="blog-post-content">
                 {post.content}
             </div>
         </div>

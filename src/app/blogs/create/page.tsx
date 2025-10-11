@@ -8,11 +8,12 @@ const sql = neon(`${process.env.DATABASE_URL}`);
 export default function CreateBlogPost() {
     return (
         <div>
-            Create a new blog post here.
+            Create a post:
             <form action={createPost} className="new-blog-post-form">
                 <input type="text" name="title" placeholder="Title" required/>
                 <textarea name="content" placeholder="Content" required></textarea>
                 <button type="submit">Create Post</button>
+                {/* <MyButton /> */}
             </form>
         </div>
     );
@@ -28,8 +29,29 @@ export async function createPost(formData: FormData) {
     }
 
     //save to DB
-    await sql`INSERT INTO blogs (title, content) VALUES (${title}, ${content});`
+    await sql`
+        INSERT INTO blogs 
+        (
+            title, 
+            content
+        ) VALUES (
+            ${title}, 
+            ${content}
+        );`
 
     revalidatePath('/blogs')
     redirect('/blogs')
 }
+
+// export function MyButton() {
+//     const [state, action, pending] = useActionState(createPost, false)
+
+//     if (pending) {
+//         return <>Loading...</>;
+//     }
+//     return (
+//         <button onClick={() => startTransition(action)}>
+//             Begin Creating Post
+//         </button>
+//     )
+// }
