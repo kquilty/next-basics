@@ -28,10 +28,19 @@ export default async function BlogPostPage({
 
     return (
         <div>
-            <div style={{ fontWeight: 'bold', fontSize: '24px' }}>{post.title}</div>
-            <div className="blog-post-content">
-                {post.content}
+            <div className="blog-post-details">
+                <div className="blog-post-details-title">
+                    {post.title}
+                </div>
+                <div className="blog-post-details-content">
+                    {post.content}
+                </div>
             </div>
+
+            <br />
+            <center>
+                <a href={`/blogs/delete?id=${post.id}`} style={{ color: '#940000ff'}}>delete</a>
+            </center>
         </div>
     );
 }

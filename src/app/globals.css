@@ -92,9 +92,18 @@ body {
     background: #f5f8ff;
 }
 
-.blog-post-content {
+.blog-post-details {
     border: 1px solid #ccc;
     border-radius: 10px;
     background: var(--background);
-    padding: 24px;
+    /* padding: 24px; */
+}
+
+.blog-post-details-title {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    font-weight: bold;
+}
+.blog-post-details-content {
+    padding: 10px;
 }
