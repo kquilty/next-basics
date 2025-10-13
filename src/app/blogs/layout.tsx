@@ -1,5 +1,6 @@
 import Link from "next/dist/client/link";
 import React from "react";
+import "../_css/blogs.css";
 export default function RootLayout({
   children,
 }: Readonly<{
