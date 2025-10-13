@@ -20,7 +20,7 @@ export default async function DashboardHomepage() {
 async function BlogList() {
 
     //simulate delay
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    //await new Promise((resolve) => setTimeout(resolve, 2000));
 
 
     // Fetch blogs from external API (example)
